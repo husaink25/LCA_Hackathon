@@ -1,7 +1,15 @@
 import streamlit as st
 import pandas as pd
 import pickle
+import os
 import plotly.graph_objects as go
+
+# ✅ Auto-train if pickle files are missing
+if not all(os.path.exists(f) for f in [
+    "model_co2.pkl", "model_water.pkl", "model_waste.pkl",
+    "le_material.pkl", "le_stage.pkl"
+]):
+    import train_model  # this will generate all .pkl files
 
 # Load models and encoders
 model_co2 = pickle.load(open("model_co2.pkl", "rb"))
@@ -28,11 +36,12 @@ material_enc = le_material.transform([material])[0]
 stage_enc = le_stage.transform([stage])[0]
 X_input = [[material_enc, stage_enc, energy_mj]]
 
-# Predict LCA
+# Predict LCA values
 co2_per_ton = model_co2.predict(X_input)[0]
 water_per_ton = model_water.predict(X_input)[0]
 waste_per_ton = model_waste.predict(X_input)[0]
 
+# Scale to production quantity
 total_co2 = co2_per_ton * production_qty
 total_water = water_per_ton * production_qty
 total_waste = waste_per_ton * production_qty
