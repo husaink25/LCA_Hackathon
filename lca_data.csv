@@ -1,0 +1,7 @@
+Material,Stage,Energy_MJ_per_ton,CO2_kg_per_ton,Water_L_per_ton,Waste_kg_per_ton
+Aluminium,Mining,5000,2.5,1000,50
+Aluminium,Smelting,12000,5.2,1500,200
+Aluminium,Refining,3000,1.2,500,20
+Copper,Mining,4000,1.8,800,30
+Copper,Smelting,9000,4.5,1200,150
+Copper,Refining,2000,1.0,400,15
